@@ -51,7 +51,7 @@ namespace ConsumeApi.Services
             var country = await _context.Countries.FindAsync(id);
             if (country == null)
                 throw new Exception("Country not found");
-            return await _mapper.Map<Task<CountryDto>>(country);
+            return _mapper.Map<CountryDto>(country);
         }
     }
 }

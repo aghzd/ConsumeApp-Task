@@ -1,5 +1,7 @@
 using ConsumeApi.Data;
 using ConsumeApi.Helpers;
+using ConsumeApi.Services;
+using ConsumeApi.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +18,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
+
+builder.Services.AddScoped<ICountryService, CountryService>();
 
 
 var app = builder.Build();
